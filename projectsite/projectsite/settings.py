@@ -44,9 +44,8 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'allauth',
     'allauth.account',
-    'allauth.socialaccount',    
+    'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
-    'allauth.socialaccount.providers.github',
 ]
 if "pythonanywhere" in socket.gethostname():
     SITE_ID = 2  # Production
@@ -104,6 +103,7 @@ DATABASES = {
     }
 }
 
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 ACCOUNT_LOGOUT_ON_GET = True
 LOGIN_URL = '/account/login/' # where @login_required will send users
@@ -119,19 +119,18 @@ ACCOUNT_SIGNUP_FIELDS = [
 "password2*",
 ]
 
-SOCIALACCOUNT_PROVIDERS = {
-    'github': {
-        'SCOPE': [
-            'user:email',
-            'read:user',
-        ],
-    }
-}
 
-SOCIALACCOUNT_AUTO_SIGNUP = True  # Automatically create the user profile
 ACCOUNT_EMAIL_REQUIRED = False     # Don't force them to have an email
 ACCOUNT_EMAIL_VERIFICATION = "none"
 
+# Social Account Settings
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'FETCH_USERINFO': True,
+    },
+}
+SOCIALACCOUNT_AUTO_SIGNUP = True
+SOCIALACCOUNT_STORE_TOKENS = False
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
